@@ -6,24 +6,14 @@
 var GURU=[["Mustofa, S.Pd.I"],["Kaswiti, S.Pd"],["Kustimah, S.Pd"],["Siti Munawaroh, S.Pd"],["Siti Nurhidayah, S.Pd"],["Anang Sasmiko, S.Pd"],["Moh. Muttaqin, S.Pd"],["Siti Mahmudah, S.Pd"],["Karimatum Masula, S.Ag"]];
 var WALI={"1":"Siti Mahmudah, S.Pd","2":"Kaswiti, S.Pd","3":"Kustimah, S.Pd","4":"Siti Munawaroh, S.Pd","5":"Moh. Muttaqin, S.Pd","6":"Siti Nurhidayah, S.Pd"};
 var SISWA={"1":["Abdul Hafidz Hidayaturrobi","Abyasa Manggala","Ahmad Aryan Kurniawan","Ahmad Bilal Hafiz","Ahmad Habibi Syakil","Ahmad Nur Faiz","Ahmad Rayyan Kurniawan","Aiza Kirania Leia","Akram Zaydan Hidayatullah","Asyifa Putri","Azzuhra Faizul Muna","Bahrul Latif Ridwan","Genduk Anisa Putri","Humaira Zada Mufidah","Imam Kurnia","Jamaluddin Habiby","Layla Najma Hakhiza","Muhammad Alif Dwi Avif Fadli","Muhamad Irfan Mahmudi","Nuril Maulana Al Mubarok","Nurul Huda Zazuli","Ricko Muhammad Seftian","Syarif Aqmar Alvaro","Zalfa Nur Adinda","Husna Syafaatul Mubarak"],"2":["Abid Nur Zaky","Abila Median Putri","Ahmad Dewa Dinata","Ahmad Puji Santoso","Alfina Rose Malika","Andika Ar Rahman","Andin Sri Lestari","Angga Aditya Wijaya","Ariel Faiza Ardhani","Athabikal Husna","Aqila Khoirunnisa","Azzahra Khoirunnissa","Azzam Maruf Ihsan","Azka Adli Saputra","Dhio Ghevano Al Ghifari","Hanin Rayhana Syahira","Kamila Azzahra Nur Rizqiya","Maulana Azril Alfarik","Muhammad Akmal Saiful Qohar","Muhammad Hifdil Islam","Siti Sabrina Aisyah","Septian Abdul Muiz"],"3":["Ahmad Robith Ikmalal Fikri","Arshaka Virendra Shafwan","Arsyila Ardiningrum","Aulya Izzatunnisa","Candra Githa","Candra Ningtyas","Dhafin Dwi Andhika","Dhefita Nissa Nur Azizah","Early Najiha Septiana","Fatimah Hidayatunnisa","Jihan Sasa Thalita Ulfa","Lathifa Naufalin Niamah","Muhammad Faza Kemalul Maziy","Muslihatul Ummah","Nadira Auliya Novita","Naraya Alysha Almaghfira","Rizky Adam Al Fahri","Safia Tania Mecca"],"4":["Ahmad Faris Maulana","Ahmad Ridwan Wilyansyah","Alisya Anindita Salsabila","Aurel Alivia Zulmayana","Hidayatul Wahidiyah","Kafa Zainun Niam","Khalwa Alisa Reyfa Sugiono","M Naimul Wildan Labib","Mohammad Fatkhul Rozik","Muhammad Arifin Ilham","Muhammad Faisal Hanif","Muhammad Irsyadul Ibad","Novaina Thalita Zahrani Ismi","Nur Hana Aulia Azzahra","Risdianto","Tania Callista Putri","Varel Bram Wijaya","Fellicia Naufalin Ramadhani","Qubaila Fajriya Khairani","Alayyahanum Adawiyah"],"5":["Agus Susilo Priyo Utomo","Ahmad Husain Asyifa","Ahmad Maulana Yusuf Efendi","Alvian Nicho Pratama","Asifha Cinta Adelia","Asyraf Askari Al Hakim","Bilqis Keysa Rifda","Daffa Ibnu Havidz","Faiha Akma Janitra"],"6":["Ahmada Nuril Huda","Ahmad Fidaul Haq","Arga Saputra","Deviana Nur Ramadhani","Emha Syaiq El Barqie","Erlita Arsifa Salsabila","Juanita Valencia Putri","Laila Eka Rahmawati","Meisya Ventya Nur","M Nur Kholis","Muhammad Ali Zainal Abidin","Muhammad Naufal Jalaluddin","Muhammad Syamsul Arifin","Nur Khorib","Saiful Rizal","Satrio Wahyu Utomo","Siti Syafia Indriani","Syarif Iqbal Maulana","Thomy Wijaya"]};
-var SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vQkpcCwJNDEeNSZANZn7-A2nxm0zJEmWuY0L8OCsGyz8KoGgFROypzp3JckoLe95aRohy3uHbYwkpoK/pub?output=csv";
+var SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vQkpcCwJNDEeNSZANZn7-A2nxm0zJEmWuY0L8OCsGyz8KoGgFROypzp3JckoLe95aRohy3uHbYwkpoK/pub?output=csv&t="+Date.now();
 function parseCSVLine(l){var o=[],c="",q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch=='"'){if(q&&l[i+1]=='"'){c+='"';i++;}else q=!q;}else if(ch==','&&!q){o.push(c);c="";}else c+=ch;}o.push(c);return o;}
+function normHP2(h){h=String(h||'').replace(/[^0-9]/g,'');if(!h||h==='0')return '';if(h.indexOf('62')===0)h='0'+h.slice(2);if(h.charAt(0)==='8')h='0'+h;return h;}
 fetch(SHEET_CSV).then(function(r){return r.text();}).then(function(t){
-  var lines=t.split(/\r?\n/); var baru={"1":[],"2":[],"3":[],"4":[],"5":[],"6":[]}; var hpBaru={};
-  for(var i=1;i<lines.length;i++){ if(!lines[i].trim()) continue;
-    var col=parseCSVLine(lines[i]);
-    var nama=(col[1]||"").trim(); var kls=(col[2]||"").trim(); var hp=(col[6]||"").trim();
-    if(!nama||nama.toUpperCase().indexOf("NAMA")>=0) continue;
-    if(!baru[kls]) baru[kls]=[];
-    baru[kls].push(nama);
-    if(hp){ hpBaru[nama]=hp; hpBaru[nama.toLowerCase()]=hp; }
-  }
-  if(baru["1"].length>0){ SISWA=baru; try{localStorage.setItem('hpOrtu',JSON.stringify(hpBaru));}catch(e){} 
-    if(typeof HP!=="undefined"){ for(var k in hpBaru) HP[k]=hpBaru[k]; }
-    console.log("Sheet loaded:", baru["1"].length, baru["2"].length, baru["3"].length);
-    try{render(0);}catch(e){}
-  }
-}).catch(function(e){console.log("Sheet gagal, pake data lawas",e);});
+var lines=t.split(/\r?\n/);var baru={"1":[],"2":[],"3":[],"4":[],"5":[],"6":[]};var hpBaru={};
+for(var i=1;i<lines.length;i++){if(!lines[i].trim())continue;var col=parseCSVLine(lines[i]);var nama=(col[1]||"").trim();var kls=(col[2]||"").trim();var hp=normHP2(col[6]||"");if(!nama||nama.toUpperCase().indexOf("NAMA")>=0||nama==="0")continue;if(!baru[kls])baru[kls]=[];baru[kls].push(nama);if(hp&&hp.length>=10){hpBaru[nama]=hp;hpBaru[nama.toLowerCase()]=hp;hpBaru[nama.toUpperCase()]=hp;}}
+if(baru["1"].length>0){SISWA=baru;for(var k in hpBaru){HP[k]=hpBaru[k];}try{localStorage.setItem('hpOrtu',JSON.stringify(HP));}catch(e){}try{render(3);}catch(e){}}else{alert("Sheet kebaca tapi kosong, Cak.");}
+}).catch(function(e){alert("Sheet gagal, Cak: "+e.message);});
 var MAPEL=["Al-Quran Hadist","Akidah Akhlak","Fikih","SKI","Bahasa Arab","ASWAJA","Matematika","IPA","IPS","Bahasa Indonesia","Bahasa Inggris","PJOK","SBdP","Bahasa Jawa"];
 var TABS=["Dashboard","Absen Guru","Absen Siswa","Data Siswa & Ortu","Denah Kelas","Jadwal","Piket","Tata Tertib","Inventaris","Prestasi","Nilai - Rapot","Galeri","Laporan Kinerja","Koreksi Otomatis","Penerimaan Rapot","Jurnal Mengajar"];
 var kelas="5",inv=[],pres=[],curNama="Rekap",curRows=[],siswaRapot=0,jenisRapot="Harian";
