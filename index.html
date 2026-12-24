@@ -163,7 +163,7 @@ function teksUndangan(nama){var khusus=el('und_jenis').value==='khusus';var t='A
 function kirimUndangan(semua){if(!semua){waKe(el('und_nama').value,teksUndangan(el('und_nama').value));return;}var list=SISWA[el('und_kelas').value],x=0;if(!confirm('Kirim WA ke '+list.length+' wali Kelas '+el('und_kelas').value+'?'))return;(function next(){if(x>=list.length)return;if(HP[list[x]])waKe(list[x],teksUndangan(list[x]));x++;setTimeout(next,1300);})();}
 show(0);
 </script>
- </script>
+ <script>
 /* PATCH 2 - SK PANITIA + PILIH KELAS */
 var kelasBA="6";
 var renderLama2=render;
@@ -195,5 +195,5 @@ render=function(i){
  +'</div></div>';
  };
 show(21);
-</script>
-</script></body></html>
+<script>
+<script></body></html>
