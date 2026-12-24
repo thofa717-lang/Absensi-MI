@@ -162,7 +162,7 @@ function kirimKwitansiWA(){var t=teksKwitansi();if(t)waKe(el('by_nama2').value,t
 function teksUndangan(nama){var khusus=el('und_jenis').value==='khusus';var t='Assalamualaikum Wr. Wb.\n\nYth. Bapak/Ibu Wali Murid '+(khusus?'ananda *'+nama+'* Kelas '+el('und_kelas').value:'Kelas '+el('und_kelas').value+' MI Nurul Islam')+'\n\nKami mengundang Bapak/Ibu untuk '+(khusus?'*pemanggilan wali murid*':'*rapat resmi wali murid*')+'.\nAgenda: '+el('und_agenda').value+'\nHari/Tanggal: '+fmtD(el('und_tgl').value)+'\nJam: '+el('und_jam').value+' WIB\nTempat: '+el('und_tempat').value+'\n\nMohon hadir tepat waktu.\nWassalamualaikum Wr. Wb.\nMustofa, S.Pd.I';el('undIsi').innerText=t;return t;}
 function kirimUndangan(semua){if(!semua){waKe(el('und_nama').value,teksUndangan(el('und_nama').value));return;}var list=SISWA[el('und_kelas').value],x=0;if(!confirm('Kirim WA ke '+list.length+' wali Kelas '+el('und_kelas').value+'?'))return;(function next(){if(x>=list.length)return;if(HP[list[x]])waKe(list[x],teksUndangan(list[x]));x++;setTimeout(next,1300);})();}
 show(0);
-<script>
+</script>
  </script>
 /* PATCH 2 - SK PANITIA + PILIH KELAS */
 var kelasBA="6";
@@ -192,7 +192,8 @@ render=function(i){
  +SISWA[kelasBA].map(function(s,x){return '<tr><td>'+(x+1)+'</td><td>'+s+'</td><td><select><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option></select></td><td>'+(x+1)+'.</td></tr>'}).join('')+'</table>'
  +'<p>Catatan kejadian selama ujian:</p><textarea placeholder="Tulis catatan..."></textarea>'
  +'<div style="display:flex;justify-content:space-between;margin-top:24px;text-align:center"><div>Pengawas Ruang<br><br><br><b>( .................... )</b></div><div>Ketua Panitia<br><br><br><b><u>'+g[6]+'</u></b></div><div>Kepala Madrasah<br><br><br><b><u>Mustofa, S.Pd.I</u></b></div></div>'
- +'</div></div>';};
+ +'</div></div>';
+ };
 show(21);
-<script>
+</script>
 </script></body></html>
