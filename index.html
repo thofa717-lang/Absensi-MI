@@ -134,8 +134,8 @@ document.getElementById('semesterTop').innerText='Semester '+semesterRapot+' - '
 }
 nav(); show(0); setInterval(function(){var c=document.getElementById('clockTop'); if(c) c.innerText=nowTime();},1000);
 loadBayar();
+</script>
 <script>
- </script>
 /* PATCH 24-12-2026 */
 var HP_EXCEL={
 "1":["0881027291816","08813234188","081997814308","085126437406","085753217655","085755487214","081997814308","082327601616","085336300460","085889762862","085649259894","085646423148","082331651806","081775194361","085335329941","081217660415","0881036337434","087821811359","088901140255","0882009056978","083830970340","083135944913","081233276670","085960411024","085646479409"],
@@ -162,38 +162,5 @@ function kirimKwitansiWA(){var t=teksKwitansi();if(t)waKe(el('by_nama2').value,t
 function teksUndangan(nama){var khusus=el('und_jenis').value==='khusus';var t='Assalamualaikum Wr. Wb.\n\nYth. Bapak/Ibu Wali Murid '+(khusus?'ananda *'+nama+'* Kelas '+el('und_kelas').value:'Kelas '+el('und_kelas').value+' MI Nurul Islam')+'\n\nKami mengundang Bapak/Ibu untuk '+(khusus?'*pemanggilan wali murid*':'*rapat resmi wali murid*')+'.\nAgenda: '+el('und_agenda').value+'\nHari/Tanggal: '+fmtD(el('und_tgl').value)+'\nJam: '+el('und_jam').value+' WIB\nTempat: '+el('und_tempat').value+'\n\nMohon hadir tepat waktu.\nWassalamualaikum Wr. Wb.\nMustofa, S.Pd.I';el('undIsi').innerText=t;return t;}
 function kirimUndangan(semua){if(!semua){waKe(el('und_nama').value,teksUndangan(el('und_nama').value));return;}var list=SISWA[el('und_kelas').value],x=0;if(!confirm('Kirim WA ke '+list.length+' wali Kelas '+el('und_kelas').value+'?'))return;(function next(){if(x>=list.length)return;if(HP[list[x]])waKe(list[x],teksUndangan(list[x]));x++;setTimeout(next,1300);})();}
 show(0);
-<script>
- </script>
-/* PATCH 2 - SK PANITIA + PILIH KELAS */
-var kelasBA="6";
-var renderLama2=render;
-render=function(i){
- if(i!==21){renderLama2(i);return;}
- var g=GURU.map(function(x){return x[0]});
- el('app').innerHTML='<div class="card"><h2>📝 SK, Panitia & Berita Acara Ujian / Semester</h2>'
- +'<label>Pilih Kelas Berita Acara</label><select onchange="kelasBA=this.value;render(21)">'+Object.keys(SISWA).map(function(k){return '<option value="'+k+'" '+(k===kelasBA?'selected':'')+'>Kelas '+k+' - Wali: '+WALI[k]+'</option>'}).join('')+'</select>'
- +'<div class="btnrow"><button class="green" onclick="window.print()">🖨️ Cetak Kabeh</button></div><div id="isiPrint">'
- +'<div class="kop"><h3>MI NURUL ISLAM KUMPULREJO PARENGAN TUBAN</h3><p><b>SURAT KEPUTUSAN KEPALA MADRASAH</b><br>Nomor: MI.12.23/PP.00.4/SK/'+new Date().getFullYear()+'<br><b>TENTANG PANITIA UJIAN DAN SEMESTER</b><br>Semester '+semesterRapot+' Tahun Pelajaran '+tahunAjaranRapot+'</p></div>'
- +'<p><b>Menimbang:</b> a. perlunya kelancaran ujian dan semester; b. perlunya panitia yang bertanggung jawab.</p>'
- +'<p><b>Mengingat:</b> Kalender pendidikan madrasah dan program kerja MI Nurul Islam.</p>'
- +'<p><b>MEMUTUSKAN:</b><br>KESATU: Membentuk Panitia Ujian dan Semester sebagai berikut:</p>'
- +'<table><tr><th>Jabatan</th><th>Nama</th></tr>'
- +'<tr><td>Penanggung Jawab</td><td>'+g[0]+'</td></tr><tr><td>Ketua Panitia</td><td>'+g[6]+'</td></tr><tr><td>Sekretaris</td><td>'+g[5]+'</td></tr><tr><td>Bendahara</td><td>'+g[2]+'</td></tr><tr><td>Seksi Soal & Nilai</td><td>'+g[1]+', '+g[3]+'</td></tr><tr><td>Seksi Pengawas</td><td>'+g[4]+', '+g[7]+'</td></tr><tr><td>Seksi Perlengkapan & Dokumentasi</td><td>'+g[8]+'</td></tr></table>'
- +'<p>KEDUA: Panitia bertugas menyusun jadwal, soal, pengawas, daftar hadir, berita acara, rekap nilai dan rapot.<br>KETIGA: Keputusan berlaku sejak ditetapkan.</p>'
- +'<p style="text-align:right">Ditetapkan di: Kumpulrejo<br>Pada tanggal: '+fmtD(todayStr())+'<br>Kepala Madrasah<br><br><br><b><u>Mustofa, S.Pd.I</u></b></p>'
- +'<hr><h3>BERITA ACARA RAPAT PANITIA</h3><p>Pada hari ini '+fmtD(todayStr())+' bertempat di MI Nurul Islam telah dilaksanakan rapat panitia ujian dan semester berdasarkan SK di atas, dihadiri guru-guru panitia, dengan hasil: jadwal, pengawas, soal, dan pembagian rapot disepakati.</p>'
- +'<h3>DAFTAR HADIR RAPAT PANITIA</h3><table><tr><th>No</th><th>Nama Guru</th><th>Jabatan</th><th>TTD</th></tr>'+g.map(function(n,x){return '<tr><td>'+(x+1)+'</td><td>'+n+'</td><td>'+['Penanggung Jawab','Seksi Soal','Bendahara','Seksi Soal','Seksi Pengawas','Sekretaris','Ketua','Seksi Pengawas','Perlengkapan'][x]+'</td><td>'+(x+1)+'.</td></tr>'}).join('')+'</table>'
- +'<hr><div class="kop"><h3>BERITA ACARA PELAKSANAAN UJIAN / SEMESTER</h3><p>MI NURUL ISLAM - Semester '+semesterRapot+' '+tahunAjaranRapot+'</p></div>'
- +'<table><tr><td><b>Kelas</b></td><td><b>'+kelasBA+' ('+ROMAWI[kelasBA]+')</b></td><td><b>Wali Kelas</b></td><td>'+WALI[kelasBA]+'</td></tr>'
- +'<tr><td><b>Mata Pelajaran</b></td><td><select>'+MAPEL.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></td><td><b>Pengawas</b></td><td><select>'+g.map(function(n){return '<option>'+n+'</option>'}).join('')+'</select></td></tr>'
- +'<tr><td><b>Hari/Tanggal</b></td><td><input type="date" value="'+todayStr()+'"></td><td><b>Jam</b></td><td><input value="07.30 - 09.00"></td></tr>'
- +'<tr><td><b>Jumlah Siswa</b></td><td>'+SISWA[kelasBA].length+' siswa</td><td><b>Ruang</b></td><td><input value="Ruang '+kelasBA+'"></td></tr></table>'
- +'<h3>DAFTAR HADIR SISWA KELAS '+kelasBA+'</h3><table><tr><th>No</th><th>Nama Siswa</th><th>Hadir/Tidak</th><th>TTD</th></tr>'
- +SISWA[kelasBA].map(function(s,x){return '<tr><td>'+(x+1)+'</td><td>'+s+'</td><td><select><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option></select></td><td>'+(x+1)+'.</td></tr>'}).join('')+'</table>'
- +'<p>Catatan kejadian selama ujian:</p><textarea placeholder="Tulis catatan..."></textarea>'
- +'<div style="display:flex;justify-content:space-between;margin-top:24px;text-align:center"><div>Pengawas Ruang<br><br><br><b>( .................... )</b></div><div>Ketua Panitia<br><br><br><b><u>'+g[6]+'</u></b></div><div>Kepala Madrasah<br><br><br><b><u>Mustofa, S.Pd.I</u></b></div></div>'
- +'</div></div>';
-};
-show(21);
 </script>
 </script></body></html>
