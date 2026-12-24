@@ -135,7 +135,7 @@ document.getElementById('semesterTop').innerText='Semester '+semesterRapot+' - '
 nav(); show(0); setInterval(function(){var c=document.getElementById('clockTop'); if(c) c.innerText=nowTime();},1000);
 loadBayar();
 <script>
-</script>
+ </script>
 /* PATCH 24-12-2026 */
 var HP_EXCEL={
 "1":["0881027291816","08813234188","081997814308","085126437406","085753217655","085755487214","081997814308","082327601616","085336300460","085889762862","085649259894","085646423148","082331651806","081775194361","085335329941","081217660415","0881036337434","087821811359","088901140255","0882009056978","083830970340","083135944913","081233276670","085960411024","085646479409"],
@@ -162,8 +162,8 @@ function kirimKwitansiWA(){var t=teksKwitansi();if(t)waKe(el('by_nama2').value,t
 function teksUndangan(nama){var khusus=el('und_jenis').value==='khusus';var t='Assalamualaikum Wr. Wb.\n\nYth. Bapak/Ibu Wali Murid '+(khusus?'ananda *'+nama+'* Kelas '+el('und_kelas').value:'Kelas '+el('und_kelas').value+' MI Nurul Islam')+'\n\nKami mengundang Bapak/Ibu untuk '+(khusus?'*pemanggilan wali murid*':'*rapat resmi wali murid*')+'.\nAgenda: '+el('und_agenda').value+'\nHari/Tanggal: '+fmtD(el('und_tgl').value)+'\nJam: '+el('und_jam').value+' WIB\nTempat: '+el('und_tempat').value+'\n\nMohon hadir tepat waktu.\nWassalamualaikum Wr. Wb.\nMustofa, S.Pd.I';el('undIsi').innerText=t;return t;}
 function kirimUndangan(semua){if(!semua){waKe(el('und_nama').value,teksUndangan(el('und_nama').value));return;}var list=SISWA[el('und_kelas').value],x=0;if(!confirm('Kirim WA ke '+list.length+' wali Kelas '+el('und_kelas').value+'?'))return;(function next(){if(x>=list.length)return;if(HP[list[x]])waKe(list[x],teksUndangan(list[x]));x++;setTimeout(next,1300);})();}
 show(0);
-</body>script>
- <script>
+<script>
+ </script>
 /* PATCH 2 - SK PANITIA + PILIH KELAS */
 var kelasBA="6";
 var renderLama2=render;
@@ -196,4 +196,4 @@ render=function(i){
 };
 show(21);
 </script>
-<script></body></html>
+</script></body></html>
