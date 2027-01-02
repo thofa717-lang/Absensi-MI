@@ -135,7 +135,7 @@ nav();show(0);setInterval(function(){if(el('clockTop'))el('clockTop').innerText=
 setTimeout(()=>{
 let e=[...document.querySelectorAll('div')].filter(x=>x.textContent.includes('BERPRESTASI'));
 let b=e[e.length-1];
-if(b){b=b.parentElement;b.style.backgroundImage="linear-gradient(rgba(0,0,0,.55),rgba(0,10,30,.65)),url('fotoguru1-v2.png')";b.style.backgroundSize='cover';b.style.backgroundPosition='center';}
+if(b){b=b.parentElement;b.style.backgroundImage="linear-gradient(rgba(0,0,0,.55),rgba(0,10,30,.65)),url('fotoguru1-v2.png')";b.style.backgroundSize='cover';b.style.backgroundPosition='center';b.querySelectorAll('*').forEach(x=>x.style.setProperty('background','transparent','important'));}
 },500);
 </script>
 </body></html>
